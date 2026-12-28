@@ -1,8 +1,47 @@
-# Mandela Catalogue Field Guide (app)
+<p align="center"><img src="src/app/icon.svg" alt="Site icon" width="80"></p>
 
-An interactive fan field guide to *The Mandela Catalogue*, the analog horror series by Alex Kister. Next.js app with a SQLite database.
+<h1 align="center">Mandela Catalogue Field Guide</h1>
 
-**Live site:** https://mandela-catalogue.vercel.app
+<p align="center">
+  <b>An interactive field guide to an analog horror series.</b><br>
+  Every tape, who is on it, how the story fits together, and where the sources run out. A fan project.
+</p>
+
+<p align="center">
+  <a href="https://github.com/SpicyFalcon619/mandela-catalogue/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/SpicyFalcon619/mandela-catalogue/actions/workflows/ci.yml/badge.svg"></a>
+  <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white">
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-20232a?logo=react&logoColor=61DAFB">
+  <img alt="SQLite or Turso" src="https://img.shields.io/badge/database-SQLite%20or%20Turso-003B57?logo=sqlite&logoColor=white">
+  <img alt="Docker" src="https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white">
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-24292f"></a>
+</p>
+
+<p align="center">
+  <a href="https://mandela-catalogue.vercel.app"><b>Open the guide</b></a> ·
+  <a href="#run-it-locally">Run it locally</a> ·
+  <a href="#deploying">Deploying</a> ·
+  <a href="#content-and-credits">Credits</a>
+</p>
+
+![The home page: a static-filled title screen with the number of volumes, shorts and hours of footage](docs/home.jpg)
+
+---
+
+*The Mandela Catalogue* is an analog horror series by Alex Kister. This guide is unofficial and stores none of its footage or artwork.
+
+## Contents
+
+- [What you can do with it](#what-you-can-do-with-it)
+- [A look around](#a-look-around)
+- [Run it locally](#run-it-locally)
+- [Configuration](#configuration)
+- [Deploying](#deploying)
+- [Project layout](#project-layout)
+- [Security notes](#security-notes)
+- [Content and credits](#content-and-credits)
+- [Contributing](#contributing)
+
+---
 
 ## What you can do with it
 
@@ -19,6 +58,16 @@ An interactive fan field guide to *The Mandela Catalogue*, the analog horror ser
 - Moderate: theories and corrections wait for approval; comments can be hidden or deleted.
 - Manage users: make admins, suspend, delete.
 - Turn comments, submissions or sign-ups on and off.
+
+## A look around
+
+| The tapes | Case files |
+|---|---|
+| ![A chart of every video by running time, in order of release](docs/tapes.jpg) | ![Paper cards about the characters, some of it blacked out](docs/case-files.jpg) |
+
+![The field guide page about Alternates, with a chart of the county population](docs/field-guide.jpg)
+
+Everything in these pictures is the site's own design. Spoilers ahead, so the site has a spoiler guard.
 
 ## Run it locally
 
@@ -115,7 +164,7 @@ scripts/seed.ts          content reset script
 
 - Passwords are hashed with bcrypt. Sessions are signed, httpOnly cookies. Bans and role changes apply on the next request.
 - Every admin page and every admin action checks the admin role on the server.
-- Login, sign-up and posting are rate limited in memory. That is fine for one server process; use a shared store (for example Redis) if you run several.
+- Login, sign-up and posting are rate limited. The counts are kept in the database, so the limit holds across several server instances.
 - User text is rendered as plain text. Admin-written content supports only bold, italic, links (http/https) and lists.
 - There is no email, so there is no password reset by email. An admin can delete an account, or you can change a hash directly in the database.
 
